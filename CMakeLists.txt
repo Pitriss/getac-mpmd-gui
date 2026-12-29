@@ -36,5 +36,12 @@ if(BUILD_TDE_FRONTEND)
 endif()
 
 if(BUILD_QT6_FRONTEND)
-    message(FATAL_ERROR "Qt 6 frontend has not been implemented yet")
+    find_package(Qt6 REQUIRED COMPONENTS Widgets)
+
+    add_executable(getac-mpmd-qt6
+        frontends/qt6/main.cpp
+    )
+    target_link_libraries(getac-mpmd-qt6
+        PRIVATE mpmd-gui-core Qt6::Widgets
+    )
 endif()
