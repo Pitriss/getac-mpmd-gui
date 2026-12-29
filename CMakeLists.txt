@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(getac-mpmd-gui
+    VERSION 0.1.0
+    DESCRIPTION "Desktop frontends for the Getac MPMD rotation daemon"
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(BUILD_TDE_FRONTEND "Build the native TDE frontend" OFF)
+option(BUILD_QT6_FRONTEND "Build the Qt 6 frontend" OFF)
+
+add_library(mpmd-gui-core INTERFACE)
+target_include_directories(mpmd-gui-core INTERFACE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/core>
+)
+
+if(BUILD_TDE_FRONTEND)
+    message(FATAL_ERROR "TDE frontend has not been implemented yet")
+endif()
+
+if(BUILD_QT6_FRONTEND)
+    message(FATAL_ERROR "Qt 6 frontend has not been implemented yet")
+endif()
