@@ -13,9 +13,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(BUILD_TDE_FRONTEND "Build the native TDE frontend" OFF)
 option(BUILD_QT6_FRONTEND "Build the Qt 6 frontend" OFF)
 
-add_library(mpmd-gui-core INTERFACE)
-target_include_directories(mpmd-gui-core INTERFACE
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/core>
+add_library(mpmd-gui-core STATIC
+    core/src/daemon_client.cpp
+)
+
+target_include_directories(mpmd-gui-core
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/core/include>
 )
 
 if(BUILD_TDE_FRONTEND)
