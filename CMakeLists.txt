@@ -32,7 +32,31 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TDE_FRONTEND)
-    message(FATAL_ERROR "TDE frontend has not been implemented yet")
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(TQT REQUIRED IMPORTED_TARGET tqt-mt)
+    find_program(TMOC_EXECUTABLE NAMES tqmoc)
+    if(NOT TMOC_EXECUTABLE)
+        message(FATAL_ERROR "tqmoc was not found; install the TQt3 development tools")
+    endif()
+
+    set(TDE_MOC_SOURCE "${CMAKE_CURRENT_BINARY_DIR}/tde_moc_mainwindow.cpp")
+    add_custom_command(
+        OUTPUT "${TDE_MOC_SOURCE}"
+        COMMAND "${TMOC_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/frontends/tde/mainwindow.h"
+                -o "${TDE_MOC_SOURCE}"
+        DEPENDS frontends/tde/mainwindow.h
+        VERBATIM
+    )
+
+    add_executable(getac-mpmd-tde
+        frontends/tde/main.cpp
+        frontends/tde/mainwindow.cpp
+        "${TDE_MOC_SOURCE}"
+    )
+    target_link_libraries(getac-mpmd-tde
+        PRIVATE mpmd-gui-core PkgConfig::TQT
+    )
 endif()
 
 if(BUILD_QT6_FRONTEND)
